@@ -6,10 +6,10 @@ def load_data(path: str) -> pd.DataFrame:
     """Carrega e limpa os dados"""
     df = pd.read_csv(path, sep=';', encoding='latin1')
 
-    # padronizar colunas
+    # deixar colunas padronizadas
     df.columns = df.columns.str.strip().str.lower()
 
-    # limpar coluna valor (remove espaço, troca vírgula por ponto)
+    # deixar valores da coluna padronizado no formato moneda
     df['valor'] = (
         df['valor']
         .astype(str)
@@ -23,13 +23,13 @@ def load_data(path: str) -> pd.DataFrame:
 
     df['valor'] = pd.to_numeric(df['valor'], errors='coerce')
 
-    # converter datas
+    # converter para datas
     df['dataabertura'] = pd.to_datetime(df['dataabertura'], dayfirst=True)
     df['dataresposta'] = pd.to_datetime(df['dataresposta'], dayfirst=True)
 
     return df
 
-
+# agrupar os dados
 def transform_data(df: pd.DataFrame) -> pd.DataFrame:
     """Agrupa os dados"""
     return df.groupby(['fiscal', 'loja'], as_index=False).agg(
@@ -38,23 +38,31 @@ def transform_data(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+# gerar gráficos fig1 e fig2
 def plot_data(df_grouped: pd.DataFrame):
     """Gera gráficos"""
 
+    # gráfico de barras - qtde de tarefa por fiscal
     fig1 = px.bar(
         df_grouped,
         x='loja',
         y='qtde_tarefa',
         color='fiscal',
-        title='Quantidade de tarefas por fiscal e loja'
+        title='Quantidade de Tarefas por Fiscal e Loja'
     )
 
+    # gera gráfico de barras - valor total por fiscal
     fig2 = px.bar(
         df_grouped,
         x='loja',
         y='valor_total',
         color='fiscal',
-        title='Valor Total por fiscal e loja'
+        title='Valor Total por Fiscal e Loja'
+    )
+
+    fig2.update_layout(
+        yaxis_tickprefix='R$ ',
+        yaxis_tickformat=',.2f'
     )
 
     fig1.show()
@@ -62,6 +70,7 @@ def plot_data(df_grouped: pd.DataFrame):
 
 
 def main():
+    """Funcão principal"""
     df = load_data('tarefa_fiscal (1).csv')
     df_grouped = transform_data(df)
     plot_data(df_grouped)

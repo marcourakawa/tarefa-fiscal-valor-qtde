@@ -3,44 +3,13 @@ venv/
 .venv/
 env/
 
-# Arquivos Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Arquivos de sistema
-.DS_Store
-Thumbs.db
-
-# VS Code
-.vscode/
-
-# Logs
-*.log
-
-# Arquivos temporários
-*.tmp
-
-# Jupyter Notebook
-.ipynb_checkpoints/
-
 # Arquivos de ambiente
 .env
 
-# Build
-dist/
-build/
+# 🚨 DADOS (IMPORTANTE)
+*.csv
+*.xlsx
+*.xls
 
-# Arquivos de configuração local
-*.sqlite3
-
-# Cache do pytest
-.pytest_cache/
-
-# Coverage
-.coverage
-htmlcov/
-
-# MyPy
-.mypy_cache/
+# (opcional) manter pasta mas ignorar conteúdo
+data/
